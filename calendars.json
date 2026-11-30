@@ -47,7 +47,6 @@
   {"name": "M22-C", "fileName": "M22-C.ics", "color": "#2a9000"},
   {"name": "M22-D", "fileName": "M22-D.ics", "color": "#c666fc"},
   {"name": "SENIOR", "fileName": "SENIOR.ics", "color": "#cc5460"},
-  {"name": "M9F", "fileName": "M9F.ics", "color": "#009090"},
   {"name": "M12F-B-HARFANGS", "fileName": "M12F-B-HARFANGS.ics", "color": "#5a4284"},
   {"name": "M15F-B", "fileName": "M15F-B.ics", "color": "#fc6000"},
   {"name": "M18F-A", "fileName": "M18F-A.ics", "color": "#d236c0"},
@@ -98,6 +97,13 @@
       "dates": ["2026-11-28", "2026-11-29", "2026-12-05", "2026-12-06"],
       "titre": "⚠️ Nouveau calendrier : abonnez-vous à celui de votre équipe M7 Tigres",
       "texte": "Le groupe M7-MAHG2 devient les équipes Tigres (M7-TIGRES-1, M7-TIGRES-2 et M7-TIGRES-3). Après le 29 novembre, ce calendrier ne recevra plus de pratiques. Abonnez-vous au calendrier de l'équipe Tigres de votre enfant sur la page des calendriers :",
+      "lien": "https://jsh-mtl-centre.github.io/horaire/abonnement.html"
+    },
+    {
+      "groupes": ["M9F"],
+      "dates": ["2026-12-05", "2026-12-06", "2026-12-12", "2026-12-13"],
+      "titre": "⚠️ Nouveau calendrier : abonnez-vous à celui de votre équipe M9F",
+      "texte": "Le groupe M9F est remplacé par des équipes. Après le 29 novembre, ce calendrier ne recevra plus de pratiques. Si votre enfant joue dans l'équipe Foudre, abonnez-vous au calendrier M9F-C-FOUDRE sur la page des calendriers. Les autres équipes M9 féminines sont gérées par d'autres associations : suivez l'horaire de votre équipe auprès de son association.",
       "lien": "https://jsh-mtl-centre.github.io/horaire/abonnement.html"
     }
   ],

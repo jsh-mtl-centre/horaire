@@ -95,4 +95,44 @@ LOCATION:CAMILLIEN-HOUDE\, 1696 Rue Montcalm\, Montréal\, QC H2L 3H4
 DESCRIPTION:Pratique
 STATUS:CONFIRMED
 END:VEVENT
+BEGIN:VEVENT
+UID:avis-m9f-20261205@calendar.local
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:⚠️ Nouveau calendrier : abonnez-vous à celui de votre équipe M9F
+DESCRIPTION:Le groupe M9F est remplacé par des équipes. Après le 29 novembre\, ce calendrier ne recevra plus de pratiques. Si votre enfant joue dans l'équipe Foudre\, abonnez-vous au calendrier M9F-C-FOUDRE sur la page des calendriers. Les autres équipes M9 féminines sont gérées par d'autres associations : suivez l'horaire de votre équipe auprès de son association.\nhttps://jsh-mtl-centre.github.io/horaire/abonnement.html
+URL:https://jsh-mtl-centre.github.io/horaire/abonnement.html
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:avis-m9f-20261206@calendar.local
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261207
+SUMMARY:⚠️ Nouveau calendrier : abonnez-vous à celui de votre équipe M9F
+DESCRIPTION:Le groupe M9F est remplacé par des équipes. Après le 29 novembre\, ce calendrier ne recevra plus de pratiques. Si votre enfant joue dans l'équipe Foudre\, abonnez-vous au calendrier M9F-C-FOUDRE sur la page des calendriers. Les autres équipes M9 féminines sont gérées par d'autres associations : suivez l'horaire de votre équipe auprès de son association.\nhttps://jsh-mtl-centre.github.io/horaire/abonnement.html
+URL:https://jsh-mtl-centre.github.io/horaire/abonnement.html
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:avis-m9f-20261212@calendar.local
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:⚠️ Nouveau calendrier : abonnez-vous à celui de votre équipe M9F
+DESCRIPTION:Le groupe M9F est remplacé par des équipes. Après le 29 novembre\, ce calendrier ne recevra plus de pratiques. Si votre enfant joue dans l'équipe Foudre\, abonnez-vous au calendrier M9F-C-FOUDRE sur la page des calendriers. Les autres équipes M9 féminines sont gérées par d'autres associations : suivez l'horaire de votre équipe auprès de son association.\nhttps://jsh-mtl-centre.github.io/horaire/abonnement.html
+URL:https://jsh-mtl-centre.github.io/horaire/abonnement.html
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:avis-m9f-20261213@calendar.local
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:⚠️ Nouveau calendrier : abonnez-vous à celui de votre équipe M9F
+DESCRIPTION:Le groupe M9F est remplacé par des équipes. Après le 29 novembre\, ce calendrier ne recevra plus de pratiques. Si votre enfant joue dans l'équipe Foudre\, abonnez-vous au calendrier M9F-C-FOUDRE sur la page des calendriers. Les autres équipes M9 féminines sont gérées par d'autres associations : suivez l'horaire de votre équipe auprès de son association.\nhttps://jsh-mtl-centre.github.io/horaire/abonnement.html
+URL:https://jsh-mtl-centre.github.io/horaire/abonnement.html
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
 END:VCALENDAR
