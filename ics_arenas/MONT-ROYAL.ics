@@ -1595,7 +1595,7 @@ DTSTART;TZID=America/Montreal:20261206T094500
 DTEND;TZID=America/Montreal:20261206T104500
 SUMMARY:Gardiens JSH initiation
 LOCATION:MONT-ROYAL\, 4365 Rue Cartier\, Montréal\, QC H2H 1Z7
-DESCRIPTION:Pratique (demi-glace)
+DESCRIPTION:Pratique (demi-glace avec M9F-C Foudre)
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -1613,7 +1613,7 @@ DTSTART;TZID=America/Montreal:20261206T104500
 DTEND;TZID=America/Montreal:20261206T114500
 SUMMARY:Gardiens JSH perfectionnement
 LOCATION:MONT-ROYAL\, 4365 Rue Cartier\, Montréal\, QC H2H 1Z7
-DESCRIPTION:Pratique (demi-glace)
+DESCRIPTION:Pratique (demi-glace avec M9-B Gladiateurs JSH)
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT

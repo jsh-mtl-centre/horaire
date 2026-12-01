@@ -227,20 +227,23 @@ def count_ice_shares(rows: List[Dict]) -> List[Dict]:
     """Chaque ligne demi-glace (is_half_ice) reçoit _partage : le nombre d'activités en demi-glace sur la même glace en
     même temps qu'elle, la sienne comprise, au plus fort de ses heures. 2 : demi-glace ; en M7 et M9, jusqu'à 4 (glace
     partagée). Un match JSH contre JSH compte une fois : name_internal_opponents, appelée avant, marque sa ligne
-    visiteuse _visiteur_interne. Elle reçoit aussi _partenaires : les affectations des autres activités en demi-glace
-    qui chevauchent ses heures, dans l'ordre de la feuille."""
-    places = {}
+    visiteuse _visiteur_interne. Elle reçoit aussi _partenaires : les affectations des autres activités sur la même
+    glace qui chevauchent ses heures, case demi-glace cochée ou non (un match sur l'autre moitié pendant la pratique
+    des gardiens), dans l'ordre de la feuille."""
+    places, everyone = {}, {}
     for i, row in enumerate(rows):
         span = row_minutes(row)
-        if span and row.get('Affectation', '').strip() and is_half_ice(row):
-            places.setdefault((row.get('Date'), row.get('Arena')), []).append((i, span))
+        if span and row.get('Affectation', '').strip():
+            everyone.setdefault((row.get('Date'), row.get('Arena')), []).append((i, span))
+            if is_half_ice(row):
+                places.setdefault((row.get('Date'), row.get('Arena')), []).append((i, span))
     rows = list(rows)
-    for members in places.values():
+    for place, members in places.items():
         activities = [span for i, span in members if not rows[i].get('_visiteur_interne')]
         for i, (start, end) in members:
             moments = {start} | {s for s, _ in activities if start < s < end}
             partners = list(dict.fromkeys(
-                rows[j]['Affectation'].strip() for j, (s, e) in members
+                rows[j]['Affectation'].strip() for j, (s, e) in everyone[place]
                 if j != i and s < end and start < e and rows[j]['Affectation'].strip() != rows[i]['Affectation'].strip()))
             rows[i] = {**rows[i], '_partage': max(sum(1 for s, e in activities if s <= t < e) for t in moments),
                        '_partenaires': partners}
