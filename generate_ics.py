@@ -208,6 +208,8 @@ def is_half_ice(row: Dict) -> bool:
                  and str(value).strip().upper() == 'TRUE' for key, value in row.items())
     return column or row.get('Commentaire', '').strip().lower() == 'demi-glace'
 
+PARTENAIRES_DEPUIS = datetime(2026, 12, 1)  # les demi-glaces passées gardent « Pratique (demi-glace) » sans les partenaires
+
 def share_label(n: int) -> str:
     """Ce qu'on écrit d'une activité en demi-glace quand n activités occupent la glace en même temps (count_ice_shares) :
     « demi-glace » jusqu'à deux (une case cochée seule aussi), « glace partagée » au-delà (M7 et M9)."""
@@ -225,7 +227,8 @@ def count_ice_shares(rows: List[Dict]) -> List[Dict]:
     """Chaque ligne demi-glace (is_half_ice) reçoit _partage : le nombre d'activités en demi-glace sur la même glace en
     même temps qu'elle, la sienne comprise, au plus fort de ses heures. 2 : demi-glace ; en M7 et M9, jusqu'à 4 (glace
     partagée). Un match JSH contre JSH compte une fois : name_internal_opponents, appelée avant, marque sa ligne
-    visiteuse _visiteur_interne."""
+    visiteuse _visiteur_interne. Elle reçoit aussi _partenaires : les affectations des autres activités en demi-glace
+    qui chevauchent ses heures, dans l'ordre de la feuille."""
     places = {}
     for i, row in enumerate(rows):
         span = row_minutes(row)
@@ -236,7 +239,11 @@ def count_ice_shares(rows: List[Dict]) -> List[Dict]:
         activities = [span for i, span in members if not rows[i].get('_visiteur_interne')]
         for i, (start, end) in members:
             moments = {start} | {s for s, _ in activities if start < s < end}
-            rows[i] = {**rows[i], '_partage': max(sum(1 for s, e in activities if s <= t < e) for t in moments)}
+            partners = list(dict.fromkeys(
+                rows[j]['Affectation'].strip() for j, (s, e) in members
+                if j != i and s < end and start < e and rows[j]['Affectation'].strip() != rows[i]['Affectation'].strip()))
+            rows[i] = {**rows[i], '_partage': max(sum(1 for s, e in activities if s <= t < e) for t in moments),
+                       '_partenaires': partners}
     return rows
 
 def create_ics_event(row: Dict, arena_addresses: Dict[str, str], arena_mode: bool = False,
@@ -246,7 +253,9 @@ def create_ics_event(row: Dict, arena_addresses: Dict[str, str], arena_mode: boo
     Le titre d'une joute (Commentaire « vs … » ou « @ … ») commence par 🏒, celui d'un tournoi
     (colonne Tournoi cochée) par 🏆 et celui du power skating par ⛸️. Un événement sans description
     est décrit « Pratique » (« Power skating » au besoin), et une demi-glace (is_half_ice) « Pratique (demi-glace) »,
-    ou « (glace partagée) » au-delà de deux activités sur la glace (_partage, count_ice_shares).
+    ou « (glace partagée) » au-delà de deux activités sur la glace (_partage, count_ice_shares), suivi des groupes
+    qui partagent la glace (« Pratique (demi-glace avec M11-A Phénix JSH) », _partenaires) à partir du
+    PARTENAIRES_DEPUIS.
 
     arena_mode : calendrier d'une aréna. Le titre donne le nom de l'équipe (team_names, sinon le code
     d'affectation), sans l'aréna, et pour une joute l'adversaire, qui n'est alors plus dans la
@@ -338,7 +347,10 @@ def create_ics_event(row: Dict, arena_addresses: Dict[str, str], arena_mode: boo
     if not desc_parts and affectation and not joute:
         desc_parts.append("Power skating" if power_skating else "Pratique")
     if desc_parts and affectation and not joute and is_half_ice(row):
-        desc_parts[-1] += f" ({share_label(row.get('_partage', 2))})"
+        partners = [(team_names or {}).get(p, p) for p in row.get('_partenaires', [])] \
+            if date_obj >= PARTENAIRES_DEPUIS else []
+        avec = f" avec {', '.join(partners)}" if partners else ""
+        desc_parts[-1] += f" ({share_label(row.get('_partage', 2))}{avec})"
     if groupes:
         names = sorted(((team_names or {}).get(g, g) for g in groupes), key=category_sort_key)
         desc_parts = ["Groupes : " + ", ".join(names)]
