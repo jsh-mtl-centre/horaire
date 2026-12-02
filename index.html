@@ -1322,13 +1322,14 @@
                 const startTime = new Date(event.dtstart);
                 let endTime;
                 
-                if (event.dtend) {
-                    endTime = new Date(event.dtend);
-                } else if (event.allDay) {
-                    // Événement toute la journée - s'étend sur toute la plage visible
+                if (event.allDay) {
+                    // Événement toute la journée (ex. : avis de calendars.json) - s'étend sur toute la plage visible.
+                    // Avant dtend : sa fin est minuit le lendemain, qui le ferait passer pour un événement avant 7h.
                     endTime = new Date(startTime);
                     endTime.setHours(this.maxHour, 59, 59);
                     startTime.setHours(this.minHour, 0, 0);
+                } else if (event.dtend) {
+                    endTime = new Date(event.dtend);
                 } else {
                     // Durée par défaut d'1 heure
                     endTime = new Date(startTime.getTime() + 60 * 60 * 1000);
