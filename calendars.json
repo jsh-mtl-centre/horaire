@@ -79,12 +79,6 @@
   ],
   "avis": [
     {
-      "groupes": ["M17-B-PHENIX"],
-      "dates": ["2026-12-02"],
-      "titre": "⚠️ Pratique annulée ce soir (20h30, Camillien-Houde)",
-      "texte": "La pratique M17-B Phénix de ce soir, mercredi 2 décembre, de 20h30 à 21h45 à Camillien-Houde, est annulée."
-    },
-    {
       "groupes": ["M9-GR1", "M9-GR2", "M9-GR3"],
       "dates": ["2026-11-21", "2026-11-22", "2026-11-28", "2026-11-29"],
       "titre": "⚠️ Nouveau calendrier : abonnez-vous à celui de votre équipe M9",
