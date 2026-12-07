@@ -3592,8 +3592,7 @@ UID:avis-camillien-houde-20261207@calendar.local
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:Pratiques annulées à Camillien-Houde
-DESCRIPTION:Zamboni en panne. Pratiques des Phénix annulées pour les
-  M15-A (19 h 30) et M22-C (21 h).
+DESCRIPTION:Zamboni en panne. M15-A (19 h 30) et M22-C (21 h) annulées.
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
