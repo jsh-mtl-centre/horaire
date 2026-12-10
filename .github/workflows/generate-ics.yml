@@ -1,38 +1,90 @@
-name: Générer Calendriers ICS
+name: Générer les calendriers ICS
 
 on:
   workflow_dispatch:
+    inputs:
+      seuil:
+        description: Nombre maximal de changements pour le push
+        type: number
+        default: 2
+        required: true
+      pousser:
+        description: Committer et pousser sur main si le seuil est respecté
+        type: boolean
+        default: false
+
+concurrency:
+  group: generation-ics-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   generate:
     runs-on: ubuntu-latest
-    
+    timeout-minutes: 10
+
     permissions:
       contents: write
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: ${{ inputs.pousser && github.ref == 'refs/heads/main' }}
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Install dependencies
-        run: pip install pandas
-
       - name: Générer les fichiers ICS
-        run: python generate_ics.py
+        shell: bash
+        run: |
+          python -m pip install pandas
+          python -u generate_ics.py | tee "$RUNNER_TEMP/generation-ics.log"
+          if grep -qE '^❌ (Erreur|Heure non reconnue)' "$RUNNER_TEMP/generation-ics.log" ||
+             ! grep -qE '^📊 [1-9][0-9]* événements traités' "$RUNNER_TEMP/generation-ics.log"; then
+            echo "::error::La génération des calendriers a échoué."
+            exit 1
+          fi
+
+      - name: Vérifier et compter les changements
+        id: changements
+        env:
+          SEUIL: ${{ inputs.seuil }}
+        shell: bash
+        run: |
+          if [[ ! "$SEUIL" =~ ^(0|[1-9][0-9]{0,8})$ ]]; then
+            echo "::error::Saisir un seuil entier positif ou nul."
+            exit 1
+          fi
+          nombre=$(python verifier_ics.py --compter)
+          git add -- ics_groupes/ ics_arenas/
+          git diff --cached --check
+          git diff --cached --binary > "$RUNNER_TEMP/changements-ics.patch"
+          {
+            echo "Changements d’événements : **$nombre**. Seuil : **$SEUIL**."
+            echo
+            git diff --cached --stat
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          if [[ "$nombre" -gt 0 && "$nombre" -le "$SEUIL" ]]; then
+            echo "admissible=true" >> "$GITHUB_OUTPUT"
+          fi
+          if [[ -s "$RUNNER_TEMP/changements-ics.patch" ]]; then
+            echo "diff=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Joindre le diff des calendriers
+        if: steps.changements.outputs.diff == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: changements-ics
+          path: ${{ runner.temp }}/changements-ics.patch
+          if-no-files-found: error
 
       - name: Commit et push
+        if: inputs.pousser && github.ref == 'refs/heads/main' && steps.changements.outputs.admissible == 'true'
+        shell: bash
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add ics_groupes/ ics_arenas/
-          if git diff --staged --quiet; then
-            echo "Aucun changement"
-          else
-            git commit -m "🗓️ Mise à jour calendriers ICS"
-            git push
-          fi
+          git commit -m "Mettre à jour les calendriers ICS"
+          git push origin HEAD:refs/heads/main
+          printf 'Commit poussé sur main : `%s`\n' "$(git rev-parse --short HEAD)" >> "$GITHUB_STEP_SUMMARY"

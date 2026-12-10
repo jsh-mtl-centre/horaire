@@ -1,0 +1,27 @@
+name: Vérifier les calendriers ICS
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'ics_groupes/**'
+      - 'ics_arenas/**'
+      - 'calendars.json'
+      - 'verifier_ics.py'
+      - '.github/workflows/verify-ics.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python verifier_ics.py

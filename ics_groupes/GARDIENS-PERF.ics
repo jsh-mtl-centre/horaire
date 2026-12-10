@@ -128,7 +128,7 @@ DTSTART;TZID=America/Montreal:20261220T104500
 DTEND;TZID=America/Montreal:20261220T114500
 SUMMARY:GARDIENS-PERF (MONT-ROYAL)
 LOCATION:MONT-ROYAL\, 4365 Rue Cartier\, Montréal\, QC H2H 1Z7
-DESCRIPTION:Pratique (demi-glace avec M9-A Phénix JSH\, M9-B Gaulois JSH\, M9-B Gladiateurs JSH\, M9-B Vikings JSH\, M9-D Coyotes JSH\, M9-D Grizzlies JSH\, M9-D Loups JSH\, M9-C Tonnerre JSH\, M9-C Éclairs JSH\, M9-C Tempête JSH)
+DESCRIPTION:Pratique (demi-glace avec M9-A Phénix JSH)
 STATUS:CONFIRMED
 END:VEVENT
 END:VCALENDAR

@@ -12,7 +12,16 @@ calendars.json   # Calendriers affichés sur le site avec leur couleur (« color
 
 ## Usage
 
-Drop `.ics` files in `ics_groupes/` or `ics_arenas/` → GitHub Actions builds → GitHub Pages serves.
+Dans l’onglet **Actions** du dépôt `horaire` :
+
+- **Générer les calendriers ICS** lit les CSV publics de Sheets, vérifie le résultat et joint le diff à l’exécution. Sur `main`, cochez **pousser** pour committer et pousser si le nombre de changements est compris entre 1 et le seuil choisi (2 par défaut).
+- **Vérifier les calendriers ICS** contrôle la structure des fichiers et les liens de `calendars.json`. Elle se lance aussi sur les demandes de fusion qui touchent les calendriers ou leur configuration.
+
+Un match qui apparaît dans plusieurs ICS compte une seule fois lorsqu’il a le même numéro, le même début et la même aréna. Un changement de créneau peut compter comme un retrait et un ajout. Au-delà du seuil, le diff reste téléchargeable dans l’exécution.
+
+La synchronisation Spordle vers Sheets, la comparaison Spordle et l’aperçu privé sont des actions du dépôt `hockey-scheduler`. La génération dans `horaire` travaille sur le CSV déjà publié par Sheets.
+
+Le push via le jeton GitHub Actions ne lance pas une reconstruction automatique de GitHub Pages. Pour une publication immédiate du site, le dépôt doit disposer d’un déploiement Pages déclenché explicitement.
 
 ## Viewers
 
