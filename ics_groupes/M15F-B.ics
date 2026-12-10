@@ -288,9 +288,9 @@ BEGIN:VEVENT
 UID:m15f-b-st-louis-20261215T200000@calendar.local
 DTSTART;TZID=America/Montreal:20261215T200000
 DTEND;TZID=America/Montreal:20261215T210000
-SUMMARY:M15F-B (ST-LOUIS)
+SUMMARY:📸 M15F-B (ST-LOUIS)
 LOCATION:ST-LOUIS\, 5633 Rue Saint-Dominique\, Montréal\, QC H2T 1V7
-DESCRIPTION:Pratique (demi-glace avec M18F-B Canadiennes)
+DESCRIPTION:Photos et pratique (demi-glace avec M18F-B Canadiennes)
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT

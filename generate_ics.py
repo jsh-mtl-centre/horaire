@@ -347,6 +347,14 @@ def create_ics_event(row: Dict, arena_addresses: Dict[str, str], arena_mode: boo
         desc_parts.append(commentaire)
     if joute and not arena_mode:
         desc_parts = [" · ".join([f"{team_name} {commentaire}"] + desc_parts)]
+    photos = (not arena_mode and affectation and not joute and not power_skating
+              and row.get('Tournoi', '').strip().upper() != 'TRUE'
+              and str(row.get('Photos', '')).strip().upper() in ('TRUE', 'VRAI'))
+    if photos:
+        title = f"📸 {title}"
+        if commentaire.lower() == 'pratique':
+            desc_parts.pop()
+        desc_parts.insert(0, "Photos et pratique" + (" —" if desc_parts else ""))
     if not desc_parts and affectation and not joute:
         desc_parts.append("Power skating" if power_skating else "Pratique")
     if desc_parts and affectation and not joute and is_half_ice(row):

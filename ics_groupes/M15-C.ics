@@ -351,9 +351,9 @@ BEGIN:VEVENT
 UID:m15-c-st-louis-20261218T190000@calendar.local
 DTSTART;TZID=America/Montreal:20261218T190000
 DTEND;TZID=America/Montreal:20261218T200000
-SUMMARY:M15-C (ST-LOUIS)
+SUMMARY:📸 M15-C (ST-LOUIS)
 LOCATION:ST-LOUIS\, 5633 Rue Saint-Dominique\, Montréal\, QC H2T 1V7
-DESCRIPTION:Pratique (demi-glace avec M13-B Faucons JSH)
+DESCRIPTION:Photos et pratique (demi-glace avec M13-B Faucons JSH)
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT

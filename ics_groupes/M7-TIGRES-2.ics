@@ -54,9 +54,9 @@ BEGIN:VEVENT
 UID:m7-tigres-2-camillien-houde-20261213T080000@calendar.local
 DTSTART;TZID=America/Montreal:20261213T080000
 DTEND;TZID=America/Montreal:20261213T090000
-SUMMARY:M7-TIGRES-2 (CAMILLIEN-HOUDE)
+SUMMARY:📸 M7-TIGRES-2 (CAMILLIEN-HOUDE)
 LOCATION:CAMILLIEN-HOUDE\, 1696 Rue Montcalm\, Montréal\, QC H2L 3H4
-DESCRIPTION:Pratique (glace partagée avec M7 Tigres 1\, M7 Tigres 3)
+DESCRIPTION:Photos et pratique (glace partagée avec M7 Tigres 1\, M7 Tigres 3)
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT

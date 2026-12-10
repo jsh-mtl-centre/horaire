@@ -450,9 +450,9 @@ BEGIN:VEVENT
 UID:m11-aa-st-louis-20261214T170000@calendar.local
 DTSTART;TZID=America/Montreal:20261214T170000
 DTEND;TZID=America/Montreal:20261214T183000
-SUMMARY:M11-AA (ST-LOUIS)
+SUMMARY:📸 M11-AA (ST-LOUIS)
 LOCATION:ST-LOUIS\, 5633 Rue Saint-Dominique\, Montréal\, QC H2T 1V7
-DESCRIPTION:Pratique (demi-glace avec M11-BB Phénix de JSH)
+DESCRIPTION:Photos et pratique (demi-glace avec M11-BB Phénix de JSH)
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
