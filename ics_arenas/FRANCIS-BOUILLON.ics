@@ -3323,7 +3323,7 @@ DTSTART;TZID=America/Montreal:20261219T073000
 DTEND;TZID=America/Montreal:20261219T083000
 SUMMARY:M9-D Coyotes JSH
 LOCATION:FRANCIS-BOUILLON\, 3175 Rue de Rouen\, Montréal\, QC H1W 1K8
-DESCRIPTION:Pratique (glace partagée avec M9-D Grizzlies JSH\, M9-D Loups JSH\, M9-C Tonnerre JSH)
+DESCRIPTION:Pratique quart de glace (glace partagée avec M9-D Grizzlies JSH\, M9-D Loups JSH\, M9-C Tonnerre JSH)
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -3332,7 +3332,7 @@ DTSTART;TZID=America/Montreal:20261219T073000
 DTEND;TZID=America/Montreal:20261219T083000
 SUMMARY:M9-D Grizzlies JSH
 LOCATION:FRANCIS-BOUILLON\, 3175 Rue de Rouen\, Montréal\, QC H1W 1K8
-DESCRIPTION:Pratique (glace partagée avec M9-D Coyotes JSH\, M9-D Loups JSH\, M9-C Tonnerre JSH)
+DESCRIPTION:Pratique quart de glace (glace partagée avec M9-D Coyotes JSH\, M9-D Loups JSH\, M9-C Tonnerre JSH)
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -3341,7 +3341,7 @@ DTSTART;TZID=America/Montreal:20261219T073000
 DTEND;TZID=America/Montreal:20261219T083000
 SUMMARY:M9-D Loups JSH
 LOCATION:FRANCIS-BOUILLON\, 3175 Rue de Rouen\, Montréal\, QC H1W 1K8
-DESCRIPTION:Pratique (glace partagée avec M9-D Coyotes JSH\, M9-D Grizzlies JSH\, M9-C Tonnerre JSH)
+DESCRIPTION:Pratique quart de glace (glace partagée avec M9-D Coyotes JSH\, M9-D Grizzlies JSH\, M9-C Tonnerre JSH)
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -3350,7 +3350,7 @@ DTSTART;TZID=America/Montreal:20261219T073000
 DTEND;TZID=America/Montreal:20261219T083000
 SUMMARY:M9-C Tonnerre JSH
 LOCATION:FRANCIS-BOUILLON\, 3175 Rue de Rouen\, Montréal\, QC H1W 1K8
-DESCRIPTION:Pratique (glace partagée avec M9-D Coyotes JSH\, M9-D Grizzlies JSH\, M9-D Loups JSH)
+DESCRIPTION:Pratique quart de glace (glace partagée avec M9-D Coyotes JSH\, M9-D Grizzlies JSH\, M9-D Loups JSH)
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -3359,7 +3359,7 @@ DTSTART;TZID=America/Montreal:20261219T083000
 DTEND;TZID=America/Montreal:20261219T093000
 SUMMARY:M9-A Phénix JSH
 LOCATION:FRANCIS-BOUILLON\, 3175 Rue de Rouen\, Montréal\, QC H1W 1K8
-DESCRIPTION:Pratique (glace partagée avec M9-C Éclairs JSH\, M9-C Tempête JSH)
+DESCRIPTION:Pratique demi-glace (glace partagée avec M9-C Éclairs JSH\, M9-C Tempête JSH)
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -3368,7 +3368,7 @@ DTSTART;TZID=America/Montreal:20261219T083000
 DTEND;TZID=America/Montreal:20261219T093000
 SUMMARY:M9-C Éclairs JSH
 LOCATION:FRANCIS-BOUILLON\, 3175 Rue de Rouen\, Montréal\, QC H1W 1K8
-DESCRIPTION:Pratique (glace partagée avec M9-A Phénix JSH\, M9-C Tempête JSH)
+DESCRIPTION:Pratique quart de glace (glace partagée avec M9-A Phénix JSH\, M9-C Tempête JSH)
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -3377,7 +3377,7 @@ DTSTART;TZID=America/Montreal:20261219T083000
 DTEND;TZID=America/Montreal:20261219T093000
 SUMMARY:M9-C Tempête JSH
 LOCATION:FRANCIS-BOUILLON\, 3175 Rue de Rouen\, Montréal\, QC H1W 1K8
-DESCRIPTION:Pratique (glace partagée avec M9-A Phénix JSH\, M9-C Éclairs JSH)
+DESCRIPTION:Pratique quart de glace (glace partagée avec M9-A Phénix JSH\, M9-C Éclairs JSH)
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -3386,7 +3386,7 @@ DTSTART;TZID=America/Montreal:20261219T093000
 DTEND;TZID=America/Montreal:20261219T103000
 SUMMARY:M9-B Gaulois JSH
 LOCATION:FRANCIS-BOUILLON\, 3175 Rue de Rouen\, Montréal\, QC H1W 1K8
-DESCRIPTION:Pratique (glace partagée avec M9-B Gladiateurs JSH\, M9-B Vikings JSH)
+DESCRIPTION:Pratique quart de glace (glace partagée avec M9-B Gladiateurs JSH\, M9-B Vikings JSH)
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -3395,7 +3395,7 @@ DTSTART;TZID=America/Montreal:20261219T093000
 DTEND;TZID=America/Montreal:20261219T103000
 SUMMARY:M9-B Gladiateurs JSH
 LOCATION:FRANCIS-BOUILLON\, 3175 Rue de Rouen\, Montréal\, QC H1W 1K8
-DESCRIPTION:Pratique (glace partagée avec M9-B Gaulois JSH\, M9-B Vikings JSH)
+DESCRIPTION:Pratique demi-glace (glace partagée avec M9-B Gaulois JSH\, M9-B Vikings JSH)
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -3404,7 +3404,7 @@ DTSTART;TZID=America/Montreal:20261219T093000
 DTEND;TZID=America/Montreal:20261219T103000
 SUMMARY:M9-B Vikings JSH
 LOCATION:FRANCIS-BOUILLON\, 3175 Rue de Rouen\, Montréal\, QC H1W 1K8
-DESCRIPTION:Pratique (glace partagée avec M9-B Gaulois JSH\, M9-B Gladiateurs JSH)
+DESCRIPTION:Pratique quart de glace (glace partagée avec M9-B Gaulois JSH\, M9-B Gladiateurs JSH)
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT

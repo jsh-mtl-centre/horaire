@@ -83,7 +83,7 @@ DTSTART;TZID=America/Montreal:20261219T093000
 DTEND;TZID=America/Montreal:20261219T103000
 SUMMARY:M9-B-VIKINGS (FRANCIS-BOUILLON)
 LOCATION:FRANCIS-BOUILLON\, 3175 Rue de Rouen\, Montréal\, QC H1W 1K8
-DESCRIPTION:Pratique (glace partagée avec M9-B Gaulois JSH\, M9-B Gladiateurs JSH)
+DESCRIPTION:Pratique quart de glace (glace partagée avec M9-B Gaulois JSH\, M9-B Gladiateurs JSH)
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -92,7 +92,7 @@ DTSTART;TZID=America/Montreal:20261220T074500
 DTEND;TZID=America/Montreal:20261220T084500
 SUMMARY:M9-B-VIKINGS (MONT-ROYAL)
 LOCATION:MONT-ROYAL\, 4365 Rue Cartier\, Montréal\, QC H2H 1Z7
-DESCRIPTION:Pratique (glace partagée avec M9-D Coyotes JSH\, M9-C Tonnerre JSH)
+DESCRIPTION:Pratique demi-glace (glace partagée avec M9-D Coyotes JSH\, M9-C Tonnerre JSH)
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT

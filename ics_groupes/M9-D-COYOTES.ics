@@ -83,7 +83,7 @@ DTSTART;TZID=America/Montreal:20261219T073000
 DTEND;TZID=America/Montreal:20261219T083000
 SUMMARY:M9-D-COYOTES (FRANCIS-BOUILLON)
 LOCATION:FRANCIS-BOUILLON\, 3175 Rue de Rouen\, Montréal\, QC H1W 1K8
-DESCRIPTION:Pratique (glace partagée avec M9-D Grizzlies JSH\, M9-D Loups JSH\, M9-C Tonnerre JSH)
+DESCRIPTION:Pratique quart de glace (glace partagée avec M9-D Grizzlies JSH\, M9-D Loups JSH\, M9-C Tonnerre JSH)
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -92,7 +92,7 @@ DTSTART;TZID=America/Montreal:20261220T074500
 DTEND;TZID=America/Montreal:20261220T084500
 SUMMARY:M9-D-COYOTES (MONT-ROYAL)
 LOCATION:MONT-ROYAL\, 4365 Rue Cartier\, Montréal\, QC H2H 1Z7
-DESCRIPTION:Pratique (glace partagée avec M9-B Vikings JSH\, M9-C Tonnerre JSH)
+DESCRIPTION:Pratique quart de glace (glace partagée avec M9-B Vikings JSH\, M9-C Tonnerre JSH)
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
