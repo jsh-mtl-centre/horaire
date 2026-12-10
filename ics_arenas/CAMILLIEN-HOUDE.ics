@@ -4083,6 +4083,33 @@ DESCRIPTION:Pratique (glace partagée avec M7 Tigres 1\, M7 Tigres 2)
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:groupes-power_skating-camillien-houde-20261220T140000@calendar.local
+DTSTART;TZID=America/Montreal:20261220T140000
+DTEND;TZID=America/Montreal:20261220T150000
+SUMMARY:⛸️ Power skating
+LOCATION:CAMILLIEN-HOUDE\, 1696 Rue Montcalm\, Montréal\, QC H2L 3H4
+DESCRIPTION:Groupes : M11-A Faucons JSH\, M11-A Phénix JSH\, M11-AA Power skating JSH
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:groupes-power_skating-camillien-houde-20261220T150000@calendar.local
+DTSTART;TZID=America/Montreal:20261220T150000
+DTEND;TZID=America/Montreal:20261220T160000
+SUMMARY:⛸️ Power skating
+LOCATION:CAMILLIEN-HOUDE\, 1696 Rue Montcalm\, Montréal\, QC H2L 3H4
+DESCRIPTION:Groupes : M11-B Faucons JSH\, M12F-A Power skating JSH\, M12F-B Power skating JSH\, M13-B Phénix JSH
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:groupes-power_skating-camillien-houde-20261220T160000@calendar.local
+DTSTART;TZID=America/Montreal:20261220T160000
+DTEND;TZID=America/Montreal:20261220T170000
+SUMMARY:⛸️ Power skating
+LOCATION:CAMILLIEN-HOUDE\, 1696 Rue Montcalm\, Montréal\, QC H2L 3H4
+DESCRIPTION:Groupes : M13-A Faucons JSH\, M13-B Faucons JSH\, M15F-A Power skating JSH\, M15F-B Power skating JSH
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:m15-c-camillien-houde-20261220T170000@calendar.local
 DTSTART;TZID=America/Montreal:20261220T170000
 DTEND;TZID=America/Montreal:20261220T181500
