@@ -14,10 +14,10 @@ calendars.json   # Calendriers affichés sur le site avec leur couleur (« color
 
 Dans l’onglet **Actions** du dépôt `horaire` :
 
-- **Générer les calendriers ICS** lit les CSV publics de Sheets, vérifie le résultat et joint le diff à l’exécution. Sur `main`, cochez **pousser** pour committer et pousser si le nombre de changements est compris entre 1 et le seuil choisi (2 par défaut).
+- **Générer les calendriers ICS** lit les CSV publics de Sheets, vérifie le résultat et joint le diff à l’exécution. Sur `main`, lancez l’action sans paramètre. Si les vérifications réussissent, elle publie automatiquement tous les fichiers ICS modifiés.
 - **Vérifier les calendriers ICS** contrôle la structure des fichiers et les liens de `calendars.json`. Elle se lance aussi sur les demandes de fusion qui touchent les calendriers ou leur configuration.
 
-Un match qui apparaît dans plusieurs ICS compte une seule fois lorsqu’il a le même numéro, le même début et la même aréna. Un changement de créneau peut compter comme un retrait et un ajout. Au-delà du seuil, le diff reste téléchargeable dans l’exécution.
+Un match qui apparaît dans plusieurs ICS compte une seule fois lorsqu’il a le même numéro, le même début et la même aréna. Un changement de créneau peut compter comme un retrait et un ajout.
 
 La synchronisation Spordle vers Sheets, la comparaison Spordle et l’aperçu privé sont des actions du dépôt `hockey-scheduler`. La génération dans `horaire` travaille sur le CSV déjà publié par Sheets.
 

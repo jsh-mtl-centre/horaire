@@ -2,16 +2,6 @@ name: Générer les calendriers ICS
 
 on:
   workflow_dispatch:
-    inputs:
-      seuil:
-        description: Nombre maximal de changements pour le push
-        type: number
-        default: 2
-        required: true
-      pousser:
-        description: Committer et pousser sur main si le seuil est respecté
-        type: boolean
-        default: false
 
 concurrency:
   group: generation-ics-${{ github.ref }}
@@ -28,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: ${{ inputs.pousser && github.ref == 'refs/heads/main' }}
+          persist-credentials: ${{ github.ref == 'refs/heads/main' }}
 
       - uses: actions/setup-python@v5
         with:
@@ -47,26 +37,17 @@ jobs:
 
       - name: Vérifier et compter les changements
         id: changements
-        env:
-          SEUIL: ${{ inputs.seuil }}
         shell: bash
         run: |
-          if [[ ! "$SEUIL" =~ ^(0|[1-9][0-9]{0,8})$ ]]; then
-            echo "::error::Saisir un seuil entier positif ou nul."
-            exit 1
-          fi
           nombre=$(python verifier_ics.py --compter)
           git add -- ics_groupes/ ics_arenas/
           git diff --cached --check
           git diff --cached --binary > "$RUNNER_TEMP/changements-ics.patch"
           {
-            echo "Changements d’événements : **$nombre**. Seuil : **$SEUIL**."
+            echo "Changements d’événements : **$nombre**."
             echo
             git diff --cached --stat
           } | tee -a "$GITHUB_STEP_SUMMARY"
-          if [[ "$nombre" -gt 0 && "$nombre" -le "$SEUIL" ]]; then
-            echo "admissible=true" >> "$GITHUB_OUTPUT"
-          fi
           if [[ -s "$RUNNER_TEMP/changements-ics.patch" ]]; then
             echo "diff=true" >> "$GITHUB_OUTPUT"
           fi
@@ -80,7 +61,7 @@ jobs:
           if-no-files-found: error
 
       - name: Commit et push
-        if: inputs.pousser && github.ref == 'refs/heads/main' && steps.changements.outputs.admissible == 'true'
+        if: github.ref == 'refs/heads/main' && steps.changements.outputs.diff == 'true'
         shell: bash
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
