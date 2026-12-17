@@ -7,6 +7,8 @@ from typing import Dict, List, Optional
 import re
 import unicodedata
 
+import generate_stats
+
 def clean_text_for_ics(text: str) -> str:
     """Nettoie un champ TEXT pour l'inclure dans un ICS (RFC 5545 §3.3.11)"""
     if not text:
@@ -535,9 +537,10 @@ def process_csv(csv_file: str, arenas_file: str, include_non_affecte: bool = Fal
             df = df[~reportes]
         
         total_processed = len(df)
+        source_rows = df.to_dict("records")
         tous_rows = []
 
-        for clean_row in count_ice_shares(name_internal_opponents([row.to_dict() for _, row in df.iterrows()], team_names)):
+        for clean_row in count_ice_shares(name_internal_opponents([row.copy() for row in source_rows], team_names)):
             affectation = clean_row.get('Affectation', '').strip()
             arena = clean_row.get('Arena', '').strip()
             group = get_group_name(affectation)
@@ -586,8 +589,11 @@ def process_csv(csv_file: str, arenas_file: str, include_non_affecte: bool = Fal
     
     except Exception as e:
         print(f"❌ Erreur lecture CSV: {e}")
-        return
+        raise
     
+    if calendars_file:
+        generate_stats.generate(source_rows, calendars_file)
+
     print(f"\n📊 {total_processed} événements traités")
     if non_affecte_count > 0:
         print(f"⚠️  {non_affecte_count} créneaux non affectés détectés")

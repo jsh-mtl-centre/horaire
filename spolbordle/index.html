@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr-CA">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spolbordle · Statistiques JSH</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<aside><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 282 62" role="img" aria-labelledby="name">
+  <title id="name">spolbordle</title>
+  <defs>
+    <path id="o" fill-rule="evenodd" d="M8 13H19Q27 13 27 21V39Q27 47 19 47H8Q0 47 0 39V21Q0 13 8 13Z
+      M10.5 21Q9 21 9 22.5V37.5Q9 39 10.5 39H16.5Q18 39 18 37.5V22.5Q18 21 16.5 21Z"/>
+    <path id="l" d="M0 3Q0 1.5 1.5 1.3L7.5 .3Q9 0 9 1.5V45.5Q9 47 7.5 47H1.5Q0 47 0 45.5Z"/>
+  </defs>
+  <g fill="#ff1548" transform="translate(16 0) skewX(-18)">
+    <!-- s -->
+    <path d="M8 13H24.5Q26 13 26 14.5V19.5Q26 21 24.5 21H10.5Q9 21 9 22.5V24.5Q9 26 10.5 26H18
+      Q26 26 26 34V39Q26 47 18 47H1.5Q0 47 0 45.5V40.5Q0 39 1.5 39H15.5Q17 39 17 37.5V35.5
+      Q17 34 15.5 34H8Q0 34 0 26V21Q0 13 8 13Z"/>
+    <!-- p -->
+    <path transform="translate(31)" fill-rule="evenodd" d="M0 14.5Q0 13 1.5 13H6L8 15Q10 13 14 13H19
+      Q27 13 27 21V39Q27 47 19 47H9V59Q9 60.5 7.5 60.7L1.5 61.7Q0 62 0 60.5Z
+      M9 21H16.5Q18 21 18 22.5V37.5Q18 39 16.5 39H9Z"/>
+    <use href="#o" x="63"/>
+    <use href="#l" x="95"/>
+    <!-- b -->
+    <path transform="translate(109)" fill-rule="evenodd" d="M0 3Q0 1.5 1.5 1.3L7.5 .3Q9 0 9 1.5V13H19
+      Q27 13 27 21V39Q27 47 19 47H13Q10 47 8 45L6 47H1.5Q0 47 0 45.5Z
+      M9 21H16.5Q18 21 18 22.5V37.5Q18 39 16.5 39H9Z"/>
+    <use href="#o" x="141"/>
+    <!-- r -->
+    <path transform="translate(173)" d="M0 14.5Q0 13 1.5 13H6L8 15Q10 13 14 13H16Q17.5 13 17.5 14.5V20
+      Q17.5 21.5 16 21.5H10.5Q9 21.5 9 23V45.5Q9 47 7.5 47H1.5Q0 47 0 45.5Z"/>
+    <!-- d -->
+    <path transform="translate(193)" fill-rule="evenodd" d="M18 3Q18 1.5 19.5 1.3L25.5 .3Q27 0 27 1.5V45.5
+      Q27 47 25.5 47H21L19 45Q17 47 14 47H8Q0 47 0 39V21Q0 13 8 13H18Z
+      M18 21H10.5Q9 21 9 22.5V37.5Q9 39 10.5 39H18Z"/>
+    <use href="#l" x="225"/>
+    <!-- e -->
+    <path transform="translate(239)" fill-rule="evenodd" d="M8 13H18Q26 13 26 21V30Q26 34 22 34H9V37.5
+      Q9 39 10.5 39H24.5Q26 39 26 40.5V45.5Q26 47 24.5 47H8Q0 47 0 39V21Q0 13 8 13Z
+      M9 27H17.5V22.5Q17.5 21 16 21H10.5Q9 21 9 22.5Z"/>
+  </g>
+</svg>
+<span>STATISTIQUES &nbsp; / &nbsp; 2026–27</span></div>
+<nav></nav>
+<div id="weeks"></div>
+<footer>Jeunes Sportifs Hochelaga<br><small id="snapshot"></small></footer></aside>
+<div id="shade" onclick="toggle()"></div>
+<main>
+<header><button id="menu" onclick="toggle()" aria-label="Menu">☰</button><b>Spolbordle</b><div id="mobileWeek"></div></header>
+<section id="page">Chargement des statistiques…</section>
+<div id="graphTip" role="tooltip" hidden></div>
+</main>
+<script src="graphs.js"></script>
+<script src="app.js"></script>
+</body></html>

@@ -14,6 +14,7 @@ jobs:
 
     permissions:
       contents: write
+      pages: write
 
     steps:
       - uses: actions/checkout@v4
@@ -28,6 +29,7 @@ jobs:
         shell: bash
         run: |
           python -m pip install pandas
+          python -m unittest test_stats
           python -u generate_ics.py | tee "$RUNNER_TEMP/generation-ics.log"
           if grep -qE '^❌ (Erreur|Heure non reconnue)' "$RUNNER_TEMP/generation-ics.log" ||
              ! grep -qE '^📊 [1-9][0-9]* événements traités' "$RUNNER_TEMP/generation-ics.log"; then
@@ -40,7 +42,7 @@ jobs:
         shell: bash
         run: |
           nombre=$(python verifier_ics.py --compter)
-          git add -- ics_groupes/ ics_arenas/
+          git add -- ics_groupes/ ics_arenas/ spolbordle/stats.json
           git diff --cached --check
           git diff --cached --binary > "$RUNNER_TEMP/changements-ics.patch"
           {
@@ -66,6 +68,12 @@ jobs:
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git commit -m "Mettre à jour les calendriers ICS"
+          git commit -m "Mettre à jour les calendriers ICS et les statistiques Spolbordle"
           git push origin HEAD:refs/heads/main
           printf 'Commit poussé sur main : `%s`\n' "$(git rev-parse --short HEAD)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Actualiser GitHub Pages
+        if: github.ref == 'refs/heads/main' && steps.changements.outputs.diff == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
