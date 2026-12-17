@@ -295,7 +295,20 @@ def split(items):
                                 "retourne", "indisponible", "powerskating")]
 
 
-def snapshot(rows, groups):
+def rink_addresses(names, addresses):
+    """Donner la même adresse aux glaces d’un site, y compris Jarry E et Jarry Est."""
+    sites, result = {}, {}
+    for name in sorted(names):
+        address = addresses.get(name, "")
+        if not address:
+            continue
+        key = re.sub(r"\b(est|ouest|nord|sud)\b", lambda m: m[1][0], plain(address))
+        key = re.sub(r"[\s,.]+", " ", key).strip()
+        result[name] = sites.setdefault(key, address)
+    return result
+
+
+def snapshot(rows, groups, addresses):
     """Les reports ont déjà été retirés par generate_ics. Seuls les champs publics sont exportés."""
     rows = [r for r in rows if FIRST <= r["Date"] <= LAST and not is_proposal(r)]
     teams = season_teams(rows, set(groups))
@@ -321,12 +334,13 @@ def snapshot(rows, groups):
     coords = json.loads((ROOT / "arenas_points.json").read_text("utf8"))
     points = {name: coords[name] for name in sorted({e[1] for e in events}) if name in coords}
     return dict(events=sorted(events), ice=ice, members=members, points=points,
-                home=HOME_ARENAS, calendarTeams=groups)
+                home=HOME_ARENAS, calendarTeams=groups,
+                addresses=rink_addresses({e[1] for e in events}, addresses))
 
 
-def generate(rows, calendars_file):
+def generate(rows, calendars_file, addresses):
     calendars = json.loads(Path(calendars_file).read_text("utf-8-sig"))
-    data = snapshot(rows, list(dict.fromkeys(group["name"] for group in calendars["groupes"])))
+    data = snapshot(rows, list(dict.fromkeys(group["name"] for group in calendars["groupes"])), addresses)
     dest = Path("spolbordle/stats.json")
     dest.parent.mkdir(exist_ok=True)
     previous = json.loads(dest.read_text("utf8")) if dest.exists() else {}

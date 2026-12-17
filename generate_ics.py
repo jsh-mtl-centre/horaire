@@ -592,7 +592,7 @@ def process_csv(csv_file: str, arenas_file: str, include_non_affecte: bool = Fal
         raise
     
     if calendars_file:
-        generate_stats.generate(source_rows, calendars_file)
+        generate_stats.generate(source_rows, calendars_file, arena_addresses)
 
     print(f"\n📊 {total_processed} événements traités")
     if non_affecte_count > 0:

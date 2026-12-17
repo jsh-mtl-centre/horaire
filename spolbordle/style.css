@@ -190,3 +190,7 @@ body.open .multi[open]{z-index:0}
 @container (max-width:38rem){.graphGrid{grid-template-columns:100%}}
 @media(max-width:700px){.graphControls label{margin:0}.graphControls .seg button{text-align:left}#graphDetail{padding:12px}}
 @media(max-height:850px){nav button{padding:9px 12px}nav small{margin-top:16px}#weeks{margin-top:16px;padding-top:13px}.brand{margin-bottom:12px}}
+
+.iceUsage :is(th,td):nth-last-child(2){text-align:left}
+.mapTotals :is(th,td):first-child{white-space:normal;max-width: min(340px,44vw);min-width:135px}
+.leaflet-tooltip.siteTip{white-space:normal;width:max-content;max-width:min(300px,65vw)}

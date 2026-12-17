@@ -15,8 +15,8 @@ const paths=[
 'M3 5h18v14H3z M12 5v14 M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0']
 const icon=i=>'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[i]+'"/></svg>'
 const blue='#4166dc',red='#ed3f64',teal='#099e92',gold='#ed9d33',grey='#bac7de',purple='#8965d8'
-const kinds=['Pratique','Joute','Tournoi'], colors=[teal,blue,gold],labels=['Pratiques','Matchs hors tournoi','Matchs de tournoi']
-const activityName=e=>e[5]==='Tournoi'?'Match de tournoi':e[5]==='Joute'?'Match hors tournoi':e[5]
+const kinds=['Pratique','Joute','Tournoi'], colors=[teal,blue,gold],labels=['Pratiques','Matchs réguliers','Matchs de tournoi']
+const activityName=e=>e[5]==='Tournoi'?'Match de tournoi':e[5]==='Joute'?'Match régulier':e[5]
 const dayNames=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim']
 const dt=d=>new Date(d+'T12:00:00Z'),plus=(d,n)=>new Date(+dt(d)+n*86400000).toISOString().slice(0,10)
 const dow=d=>(dt(d).getUTCDay()+6)%7, monday=d=>plus(d,-dow(d))
@@ -202,7 +202,7 @@ function iceTable(ice,season=false){
  return table([season?'Semaine du':'Aréna','Allouées','Utilisées','Libres','En attente','Retournées','Utilisation','Indisponibles'],keys.map(n=>{
  let v=iceStats(ice.filter(r=>season?monday(r[0])===n:r[1]===n))
  return [season?n:title(n),...[v.total,v.used,v.free,v.wait,v.back].map(hours),v.rate===null?'—':'<span class="meter"><i style="width:'+v.rate+'%"></i></span>'+v.rate+' %',hours(v.off)]
- }))
+ }),'iceUsage')
 }
 function iceView(ice,season){
  let v=iceStats(ice),series=(season?unique(ice.map(e=>monday(e[0]))):data.home.filter(n=>ice.some(e=>e[1]===n))).map(n=>{
@@ -313,8 +313,21 @@ function comparison(a,chosen,days){
  return '<div class="tools">'+controls+'</div>'+card(summary,table(['Équipe',...head],rows,'comparison'),'<span class="sub">'+active+'</span>')+'<p>Les pratiques communes comptent pour chaque équipe concernée. Les heures par semaine incluent les jours sans activité.</p>'
 }
 let mapLib
+function mapSites(a){
+ const bySite=groups(a,e=>data.addresses?.[e[1]]?'site:'+data.addresses[e[1]]:'rink:'+e[1])
+ return Object.values(bySite).map(rows=>{
+  const rinks=unique(rows.map(e=>e[1]))
+  const point=rinks.map(n=>data.points[n]).find(Boolean)
+  const home=rinks.some(n=>data.home.includes(n))
+  const address=data.addresses?.[rinks[0]]
+  const label=rinks.length===1?title(rinks[0]):rinks.map(title).join(' / ')
+  return {rows,rinks,point,home,address,label}
+ }).sort((a,b)=>b.rows.length-a.rows.length)
+}
 function mapView(a){
- const list=unique(a.map(e=>e[1])).filter(n=>data.points[n])
+ const sites=mapSites(a)
+ const list=sites.filter(site=>site.point)
+ const totals=sites.map(({rows,label})=>[label,rows.length,...kinds.map((_,i)=>count(rows,i)),hours(duration(rows))])
  queueMicrotask(async()=>{
  if(page!==4)return
  let el=$('#map')
@@ -329,7 +342,7 @@ function mapView(a){
  await mapLib
  if(!el.isConnected)return
  el.textContent=''
- let map=L.map(el,{minZoom:4,maxZoom:17}).fitBounds(list.map(n=>data.points[n]),{padding:[32,32],maxZoom:13})
+ let map=L.map(el,{minZoom:4,maxZoom:17}).fitBounds(list.map(site=>site.point),{padding:[32,32],maxZoom:13})
  const base='https://maps-cartes.services.geo.ca/server2_serveur2/rest/services/BaseMaps/'
  const credit='© <a href="https://open.canada.ca/data/fr/dataset/296de17c-001c-4435-8f9a-f5acab632e85">Ressources naturelles Canada</a>'
  const warning=document.createElement('p')
@@ -344,13 +357,13 @@ function mapView(a){
    tiles.on('tileunload',({tile})=>{failed.delete(tile);warning.hidden=!failed.size})
    tiles.addTo(map)
  }
- for(let n of list){
- let b=a.filter(e=>e[1]===n)
- L.circleMarker(data.points[n],{radius:Math.min(23,5+Math.sqrt(b.length)*2),color:'white',weight:2,fillColor:data.home.includes(n)?blue:red,fillOpacity:.85}).bindTooltip(title(n)+' · '+b.length+' activités').addTo(map)
+ for(const {point,home,label,address,rows} of list){
+ const tip='<strong>'+label+'</strong><br>'+(address?esc(address)+'<br>':'')+rows.length+(rows.length===1?' activité':' activités')
+ L.circleMarker(point,{radius:Math.min(23,5+Math.sqrt(rows.length)*2),color:'white',weight:2,fillColor:home?blue:red,fillOpacity:.85}).bindTooltip(tip,{className:'siteTip'}).addTo(map)
  }
  }catch{el.textContent='Fond de carte indisponible. Consulte le tableau ci-dessous.';el.style.height='auto';mapLib=null}
  })
- return card('Lieux des activités','<div id="map">Chargement de la carte…</div><div class="legend">'+key('Arénas JSH',blue)+key('Autres arénas',red)+' · '+list.length+' sur '+unique(a.map(e=>e[1])).length+' localisés</div>')+breakdown(a)
+ return card('Lieux des activités','<div id="map">Chargement de la carte…</div><div class="legend">'+key('Arénas JSH',blue)+key('Autres arénas',red)+' · '+list.length+' sur '+sites.length+' sites localisés</div>')+card('Activités par adresse',table(['Arénas regroupés','Total',...labels,'Heures-équipes'],totals,'mapTotals'))
 }
 function seasonView(ice){
  const keys=unique(data.ice.filter(e=>seasonRinks.includes(e[1])).map(e=>monday(e[0])))
