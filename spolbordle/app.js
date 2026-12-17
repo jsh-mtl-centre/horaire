@@ -201,7 +201,7 @@ function iceTable(ice,season=false){
  let keys=season?unique(ice.map(r=>monday(r[0]))):data.home.filter(n=>ice.some(r=>r[1]===n))
  return table([season?'Semaine du':'Aréna','Allouées','Utilisées','Libres','En attente','Retournées','Utilisation','Indisponibles'],keys.map(n=>{
  let v=iceStats(ice.filter(r=>season?monday(r[0])===n:r[1]===n))
- return [season?n:title(n),...[v.total,v.used,v.free,v.wait,v.back].map(hours),v.rate===null?'—':'<span class="meter"><i style="width:'+v.rate+'%"></i></span>'+v.rate+' %',hours(v.off)]
+ return [season?n:title(n),...[v.total,v.used,v.free,v.wait,v.back].map(hours),v.rate===null?'—':'<span class="usageValue"><span class="meter"><i style="width:'+v.rate+'%"></i></span><span>'+v.rate+' %</span></span>',hours(v.off)]
  }),'iceUsage')
 }
 function iceView(ice,season){
