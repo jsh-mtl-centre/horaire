@@ -206,9 +206,8 @@ def match_tournoi_externe(row: Dict) -> bool:
 def is_half_ice(row: Dict) -> bool:
     """Demi-glace : case cochée dans la colonne « demi-glace » de la feuille (Demi_glace… aussi), ou l'ancienne façon,
     le commentaire « demi-glace »."""
-    column = any(re.sub(r'[\s_]+', '-', str(key).strip().lower()) == 'demi-glace'
-                 and str(value).strip().upper() == 'TRUE' for key, value in row.items())
-    return column or row.get('Commentaire', '').strip().lower() == 'demi-glace'
+    return (generate_stats.is_half_ice(row) or
+            row.get('Commentaire', '').strip().lower() in ('demi-glace', 'glace partagée'))
 
 PARTENAIRES_DEPUIS = datetime(2026, 12, 1)  # les demi-glaces passées gardent « Pratique (demi-glace) » sans les partenaires
 
@@ -226,18 +225,22 @@ def row_minutes(row: Dict) -> Optional[tuple]:
     return start, end if end > start else end + 24 * 60
 
 def count_ice_shares(rows: List[Dict]) -> List[Dict]:
-    """Chaque ligne demi-glace (is_half_ice) reçoit _partage : le nombre d'activités en demi-glace sur la même glace en
+    """Une ligne cochée ou un partage déduit reçoit _partage : le nombre d'activités en demi-glace sur la même glace en
     même temps qu'elle, la sienne comprise, au plus fort de ses heures. 2 : demi-glace ; en M7 et M9, jusqu'à 4 (glace
     partagée). Un match JSH contre JSH compte une fois : name_internal_opponents, appelée avant, marque sa ligne
     visiteuse _visiteur_interne. Elle reçoit aussi _partenaires : les affectations des autres activités sur la même
     glace qui chevauchent ses heures, case demi-glace cochée ou non (un match sur l'autre moitié pendant la pratique
     des gardiens), dans l'ordre de la feuille."""
+    # Une déduction ne modifie ni la feuille ni les lignes utilisées pour les statistiques.
+    since = PARTENAIRES_DEPUIS.date().isoformat()
+    inferred = {id(r) for group in generate_stats.shared_slots(rows) if group[0]['Date'] >= since for r in group}
     places, everyone = {}, {}
     for i, row in enumerate(rows):
         span = row_minutes(row)
         if span and row.get('Affectation', '').strip():
             everyone.setdefault((row.get('Date'), row.get('Arena')), []).append((i, span))
-            if is_half_ice(row):
+            # Le hockey libre réunit uniquement les groupes inscrits à la même séance.
+            if id(row) in inferred or (is_half_ice(row) and not generate_stats.free_hockey(row)):
                 places.setdefault((row.get('Date'), row.get('Arena')), []).append((i, span))
     rows = list(rows)
     for place, members in places.items():
@@ -345,7 +348,7 @@ def create_ics_event(row: Dict, arena_addresses: Dict[str, str], arena_mode: boo
         except (ValueError, TypeError):
             desc_parts.append(f"Match #{no_match}")
 
-    if commentaire and not joute and affectation and commentaire.lower() != 'demi-glace':  # sans affectation, le commentaire est déjà le titre
+    if commentaire and not joute and affectation and commentaire.lower() not in ('demi-glace', 'glace partagée'):  # sans affectation, le commentaire est déjà le titre
         desc_parts.append(commentaire)
     if joute and not arena_mode:
         desc_parts = [" · ".join([f"{team_name} {commentaire}"] + desc_parts)]
@@ -359,11 +362,15 @@ def create_ics_event(row: Dict, arena_addresses: Dict[str, str], arena_mode: boo
         desc_parts.insert(0, "Photos et pratique" + (" —" if desc_parts else ""))
     if not desc_parts and affectation and not joute:
         desc_parts.append("Power skating" if power_skating else "Pratique")
-    if desc_parts and affectation and not joute and is_half_ice(row):
+    if desc_parts and affectation and not joute and not no_match and (is_half_ice(row) or row.get("_partage")):
         partners = [(team_names or {}).get(p, p) for p in row.get('_partenaires', [])] \
             if date_obj >= PARTENAIRES_DEPUIS else []
         avec = f" avec {', '.join(partners)}" if partners else ""
-        desc_parts[-1] += f" ({share_label(row.get('_partage', 2))}{avec})"
+        if generate_stats.free_hockey(row):
+            if partners:
+                desc_parts[-1] += f" ({avec.strip()})"
+        else:
+            desc_parts[-1] += f" ({share_label(row.get('_partage', 2))}{avec})"
     if groupes:
         names = sorted(((team_names or {}).get(g, g) for g in groupes), key=category_sort_key)
         desc_parts = ["Groupes : " + ", ".join(names)]
@@ -460,7 +467,7 @@ def merge_shared_activities(rows: List[Dict]) -> List[Dict]:
     shared = {}
     for i, row in enumerate(rows):
         commentaire = row.get('Commentaire', '').strip()
-        if not commentaire or re.match(r'(vs |@ |pratique|demi-glace)', commentaire, re.IGNORECASE):
+        if not commentaire or re.match(r'(vs |@ |pratique|demi-glace|glace partagée)', commentaire, re.IGNORECASE):
             continue
         slot = (row.get('Date'), row.get('Heure_debut'), row.get('Heure_fin'), commentaire.lower())
         shared.setdefault(slot, []).append(i)

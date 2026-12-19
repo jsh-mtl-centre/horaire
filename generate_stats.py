@@ -47,16 +47,51 @@ def is_proposal(r: Dict) -> bool:
 
 
 def half_ice_column(names) -> Optional[str]:
-    """Nom de la colonne « demi-glace » de horaire_source tel qu'écrit dans l'en-tête (Demi_glace, Demi-glace… aussi),
-    ou None si la feuille n'en a pas."""
-    return next((n for n in names if isinstance(n, str) and re.sub(r"[\s_]+", "-", n.strip().lower()) == "demi-glace"), None)
+    """Nom de la case Glace partagée, y compris l'ancien en-tête demi-glace."""
+    for name in names:
+        if isinstance(name, str) and re.sub(r"[\s_-]+", "", name.lower()) in (
+                "demiglace", "glacepartagée", "glacepartagee"):
+            return name
+    return None
 
 
 def is_half_ice(r: Dict) -> bool:
-    """Case cochée dans la colonne « demi-glace » : l'activité n'occupe que la moitié de la glace, une autre activité en
-    demi-glace peut avoir l'autre moitié en même temps."""
     col = half_ice_column(r)
-    return bool(col) and str(r[col]).strip().upper() == "TRUE"
+    return bool(col) and str(r[col]).strip().upper() in ("TRUE", "VRAI")
+
+
+def free_hockey(row: Dict) -> bool:
+    return bool(re.fullmatch(r"hockey[\s-]+libre", row.get("Commentaire", "").strip(), re.I))
+
+
+def shared_slots(rows):
+    """Créneaux identiques et isolés. Les matchs et chevauchements partiels restent à vérifier.
+    Même règle dans les deux dépôts autonomes (validate_spordle et generate_stats)."""
+    places = defaultdict(lambda: defaultdict(list))
+    for row in rows:
+        if not all(row.get(k) for k in ("Date", "Arena", "Heure_debut", "Heure_fin")):
+            continue
+        if not row.get("Affectation") and not row.get("No_match"):
+            continue
+        try:
+            span = row_span(row)
+        except ValueError:
+            continue
+        places[row["Date"], row["Arena"]][span].append(row)
+    for slots in places.values():
+        for (start, end), group in slots.items():
+            if len(group) < 2 or len({r.get("Affectation") for r in group}) != len(group):
+                continue
+            if any(s < end and start < e and (s, e) != (start, end) for s, e in slots):
+                continue
+            if any(not r.get("Affectation") or r.get("No_match") or
+                   str(r.get("Tournoi", "")).upper() in ("TRUE", "VRAI") for r in group):
+                continue
+            if all(free_hockey(r) for r in group) or all(
+                    re.match(r"^(?:M\d+F?(?:-|$)|SENIOR$|GARDIENS-)", r["Affectation"], re.I)
+                    and r.get("Commentaire", "").strip().lower() in ("", "pratique", "demi-glace", "glace partagée")
+                    for r in group):
+                yield group
 
 
 def shares_ice(r: Dict) -> bool:
@@ -212,6 +247,7 @@ def activities(rows: List[Dict], first: date, last: date) -> List[Dict]:
     (le nom de nos arénas uniformisé), date, jour, début et fin (minutes), minutes, genre (Matchs ou Pratiques) et, pour
     un match, l'adversaire (« vs Mustangs SO », « @ Laval »). Un match de tournoi garde son genre pour les totaux."""
     found, shared = [], []
+    inferred = {id(r): len(group) for group in shared_slots(rows) for r in group}
     low, high = first.isoformat(), last.isoformat()
     donated = donated_slots(rows)
     for r in rows:
@@ -226,6 +262,8 @@ def activities(rows: List[Dict], first: date, last: date) -> List[Dict]:
         parts = 1
         if mention:
             parts = ICE_PARTS[mention[1].lower()]
+        elif id(r) in inferred:
+            parts = inferred[id(r)]
         elif shares_ice(r):
             parts = None if arena else 2
         if parts != 1 and arena:
