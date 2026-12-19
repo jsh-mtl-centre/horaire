@@ -3507,6 +3507,78 @@ DESCRIPTION:Match #7249
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:groupes-hockey_libre-francis-bouillon-20261222T180000@calendar.local
+DTSTART;TZID=America/Montreal:20261222T180000
+DTEND;TZID=America/Montreal:20261222T190000
+SUMMARY:Hockey libre
+LOCATION:FRANCIS-BOUILLON\, 3175 Rue de Rouen\, Montréal\, QC H1W 1K8
+DESCRIPTION:Groupes : M9-A Phénix JSH\, M9-B Gaulois JSH\, M9-B Gladiateurs JSH\, M9-B Vikings JSH
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:m11-aa-francis-bouillon-20261222T190000@calendar.local
+DTSTART;TZID=America/Montreal:20261222T190000
+DTEND;TZID=America/Montreal:20261222T200000
+SUMMARY:M11-AA Olympique Centre 1
+LOCATION:FRANCIS-BOUILLON\, 3175 Rue de Rouen\, Montréal\, QC H1W 1K8
+DESCRIPTION:Pratique
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:groupes-hockey_libre-francis-bouillon-20261227T150000@calendar.local
+DTSTART;TZID=America/Montreal:20261227T150000
+DTEND;TZID=America/Montreal:20261227T160000
+SUMMARY:Hockey libre
+LOCATION:FRANCIS-BOUILLON\, 3175 Rue de Rouen\, Montréal\, QC H1W 1K8
+DESCRIPTION:Groupes : M9-C Éclairs JSH\, M9-C Tempête JSH\, M9-C Tonnerre JSH\, M9-D Coyotes JSH\, M9-D Grizzlies JSH\, M9-D Loups JSH\, M9F-C Foudre
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:groupes-hockey_libre-francis-bouillon-20261227T160000@calendar.local
+DTSTART;TZID=America/Montreal:20261227T160000
+DTEND;TZID=America/Montreal:20261227T170000
+SUMMARY:Hockey libre
+LOCATION:FRANCIS-BOUILLON\, 3175 Rue de Rouen\, Montréal\, QC H1W 1K8
+DESCRIPTION:Groupes : M11-B Phénix JSH\, M11-B Faucons JSH\, M11-C Phénix JSH\, M11-C Faucons JSH\, M12F-B Harfangs
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:groupes-hockey_libre-francis-bouillon-20261227T170000@calendar.local
+DTSTART;TZID=America/Montreal:20261227T170000
+DTEND;TZID=America/Montreal:20261227T180000
+SUMMARY:Hockey libre
+LOCATION:FRANCIS-BOUILLON\, 3175 Rue de Rouen\, Montréal\, QC H1W 1K8
+DESCRIPTION:Groupes : M11-A Phénix JSH\, M11-A Faucons JSH\, M11-AA Olympique Centre 1\, M11-BB Phénix de JSH
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:groupes-hockey_libre-francis-bouillon-20261227T180000@calendar.local
+DTSTART;TZID=America/Montreal:20261227T180000
+DTEND;TZID=America/Montreal:20261227T193000
+SUMMARY:Hockey libre
+LOCATION:FRANCIS-BOUILLON\, 3175 Rue de Rouen\, Montréal\, QC H1W 1K8
+DESCRIPTION:Groupes : M13-B Phénix JSH\, M13-B Faucons JSH\, M13-C Phénix JSH\, M13-C Faucons JSH\, M13-C Condors JSH\, M15F-B Canadiennes 2
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:groupes-hockey_libre-francis-bouillon-20261227T193000@calendar.local
+DTSTART;TZID=America/Montreal:20261227T193000
+DTEND;TZID=America/Montreal:20261227T210000
+SUMMARY:Hockey libre
+LOCATION:FRANCIS-BOUILLON\, 3175 Rue de Rouen\, Montréal\, QC H1W 1K8
+DESCRIPTION:Groupes : M13-A Phénix JSH\, M13-A Faucons JSH\, M15-A Phénix JSH\, M15-AA Olympique Centre\, M15-B Phénix JSH\, M15-C Phénix JSH
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:groupes-hockey_libre-francis-bouillon-20261227T210000@calendar.local
+DTSTART;TZID=America/Montreal:20261227T210000
+DTEND;TZID=America/Montreal:20261227T223000
+SUMMARY:Hockey libre
+LOCATION:FRANCIS-BOUILLON\, 3175 Rue de Rouen\, Montréal\, QC H1W 1K8
+DESCRIPTION:Groupes : M17-B Phénix JSH\, M17-B Faucons JSH\, M18F-A Canadiennes\, M18F-B Canadiennes\, M19-A Phénix JSH\, M19-B Phénix JSH\, M22-C Phénix JSH\, M22-D Phénix JSH
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:benevoles-1-francis-bouillon-20261228T200000@calendar.local
 DTSTART;TZID=America/Montreal:20261228T200000
 DTEND;TZID=America/Montreal:20261228T213000
@@ -3522,6 +3594,24 @@ DTEND;TZID=America/Montreal:20261228T230000
 SUMMARY:Bénévoles JSH 2
 LOCATION:FRANCIS-BOUILLON\, 3175 Rue de Rouen\, Montréal\, QC H1W 1K8
 DESCRIPTION:Match des bénévoles elite
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:groupes-hockey_libre-francis-bouillon-20261229T180000@calendar.local
+DTSTART;TZID=America/Montreal:20261229T180000
+DTEND;TZID=America/Montreal:20261229T190000
+SUMMARY:Hockey libre
+LOCATION:FRANCIS-BOUILLON\, 3175 Rue de Rouen\, Montréal\, QC H1W 1K8
+DESCRIPTION:Groupes : M11-B Phénix JSH\, M11-B Faucons JSH\, M11-C Phénix JSH\, M11-C Faucons JSH\, M12F-B Harfangs
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:groupes-hockey_libre-francis-bouillon-20261229T190000@calendar.local
+DTSTART;TZID=America/Montreal:20261229T190000
+DTEND;TZID=America/Montreal:20261229T200000
+SUMMARY:Hockey libre
+LOCATION:FRANCIS-BOUILLON\, 3175 Rue de Rouen\, Montréal\, QC H1W 1K8
+DESCRIPTION:Groupes : M11-A Phénix JSH\, M11-A Faucons JSH\, M11-AA Olympique Centre 1\, M11-BB Phénix de JSH
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT

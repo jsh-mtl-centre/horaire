@@ -96,6 +96,15 @@ DESCRIPTION:Pratique quart de glace (glace partagée avec M9-B Vikings JSH\, M9-
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:m9-d-coyotes-francis-bouillon-20261227T150000@calendar.local
+DTSTART;TZID=America/Montreal:20261227T150000
+DTEND;TZID=America/Montreal:20261227T160000
+SUMMARY:M9-D-COYOTES (FRANCIS-BOUILLON)
+LOCATION:FRANCIS-BOUILLON\, 3175 Rue de Rouen\, Montréal\, QC H1W 1K8
+DESCRIPTION:Hockey libre (avec M9-C Éclairs JSH\, M9-C Tempête JSH\, M9-C Tonnerre JSH\, M9F-C Foudre\, M9-D Grizzlies JSH\, M9-D Loups JSH)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:m9-d-coyotes-camillien-houde-20270109T084500@calendar.local
 DTSTART;TZID=America/Montreal:20270109T084500
 DTEND;TZID=America/Montreal:20270109T094500

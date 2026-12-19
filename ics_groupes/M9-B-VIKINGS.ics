@@ -96,6 +96,15 @@ DESCRIPTION:Pratique demi-glace (glace partagée avec M9-D Coyotes JSH\, M9-C To
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:m9-b-vikings-francis-bouillon-20261222T180000@calendar.local
+DTSTART;TZID=America/Montreal:20261222T180000
+DTEND;TZID=America/Montreal:20261222T190000
+SUMMARY:M9-B-VIKINGS (FRANCIS-BOUILLON)
+LOCATION:FRANCIS-BOUILLON\, 3175 Rue de Rouen\, Montréal\, QC H1W 1K8
+DESCRIPTION:Hockey libre (avec M9-A Phénix JSH\, M9-B Gaulois JSH\, M9-B Gladiateurs JSH)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:m9-b-vikings-camillien-houde-20270109T074500@calendar.local
 DTSTART;TZID=America/Montreal:20270109T074500
 DTEND;TZID=America/Montreal:20270109T084500
