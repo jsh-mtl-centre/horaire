@@ -434,7 +434,7 @@ DTSTART;TZID=America/Montreal:20270104T170000
 DTEND;TZID=America/Montreal:20270104T183000
 SUMMARY:M11-BB (ST-LOUIS)
 LOCATION:ST-LOUIS\, 5633 Rue Saint-Dominique\, Montréal\, QC H2T 1V7
-DESCRIPTION:Pratique en vue du tournoi de St-Tite (demi-glace)
+DESCRIPTION:Pratique en vue du tournoi de St-Tite (demi-glace avec M11-AA Olympique Centre 1)
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT

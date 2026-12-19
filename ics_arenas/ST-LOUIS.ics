@@ -2526,12 +2526,84 @@ DESCRIPTION:Match #7109
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:m11-b-phenix-st-louis-20270103T120000@calendar.local
+DTSTART;TZID=America/Montreal:20270103T120000
+DTEND;TZID=America/Montreal:20270103T130000
+SUMMARY:M11-B Phénix JSH
+LOCATION:ST-LOUIS\, 5633 Rue Saint-Dominique\, Montréal\, QC H2T 1V7
+DESCRIPTION:Pratique (demi-glace avec M11-B Faucons JSH)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:m11-b-faucons-st-louis-20270103T120000@calendar.local
+DTSTART;TZID=America/Montreal:20270103T120000
+DTEND;TZID=America/Montreal:20270103T130000
+SUMMARY:M11-B Faucons JSH
+LOCATION:ST-LOUIS\, 5633 Rue Saint-Dominique\, Montréal\, QC H2T 1V7
+DESCRIPTION:Pratique (demi-glace avec M11-B Phénix JSH)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:m11-c-phenix-st-louis-20270103T130000@calendar.local
+DTSTART;TZID=America/Montreal:20270103T130000
+DTEND;TZID=America/Montreal:20270103T140000
+SUMMARY:M11-C Phénix JSH
+LOCATION:ST-LOUIS\, 5633 Rue Saint-Dominique\, Montréal\, QC H2T 1V7
+DESCRIPTION:Pratique (demi-glace avec M11-C Faucons JSH)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:m11-c-faucons-st-louis-20270103T130000@calendar.local
+DTSTART;TZID=America/Montreal:20270103T130000
+DTEND;TZID=America/Montreal:20270103T140000
+SUMMARY:M11-C Faucons JSH
+LOCATION:ST-LOUIS\, 5633 Rue Saint-Dominique\, Montréal\, QC H2T 1V7
+DESCRIPTION:Pratique (demi-glace avec M11-C Phénix JSH)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:m11-aa-st-louis-20270104T170000@calendar.local
+DTSTART;TZID=America/Montreal:20270104T170000
+DTEND;TZID=America/Montreal:20270104T183000
+SUMMARY:M11-AA Olympique Centre 1
+LOCATION:ST-LOUIS\, 5633 Rue Saint-Dominique\, Montréal\, QC H2T 1V7
+DESCRIPTION:Pratique (demi-glace avec M11-BB Phénix de JSH)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:m11-bb-st-louis-20270104T170000@calendar.local
 DTSTART;TZID=America/Montreal:20270104T170000
 DTEND;TZID=America/Montreal:20270104T183000
 SUMMARY:M11-BB Phénix de JSH
 LOCATION:ST-LOUIS\, 5633 Rue Saint-Dominique\, Montréal\, QC H2T 1V7
-DESCRIPTION:Pratique en vue du tournoi de St-Tite (demi-glace)
+DESCRIPTION:Pratique en vue du tournoi de St-Tite (demi-glace avec M11-AA Olympique Centre 1)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:m12f-b-cavalieres-st-louis-20270104T183000@calendar.local
+DTSTART;TZID=America/Montreal:20270104T183000
+DTEND;TZID=America/Montreal:20270104T193000
+SUMMARY:M12F-B Cavalières HMRPP
+LOCATION:ST-LOUIS\, 5633 Rue Saint-Dominique\, Montréal\, QC H2T 1V7
+DESCRIPTION:Pratique (demi-glace avec M12F-B Harfangs)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:m12f-b-harfangs-st-louis-20270104T183000@calendar.local
+DTSTART;TZID=America/Montreal:20270104T183000
+DTEND;TZID=America/Montreal:20270104T193000
+SUMMARY:M12F-B Harfangs
+LOCATION:ST-LOUIS\, 5633 Rue Saint-Dominique\, Montréal\, QC H2T 1V7
+DESCRIPTION:Pratique (demi-glace avec M12F-B Cavalières HMRPP)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:m18f-a-st-louis-20270104T193000@calendar.local
+DTSTART;TZID=America/Montreal:20270104T193000
+DTEND;TZID=America/Montreal:20270104T210000
+SUMMARY:M18F-A Canadiennes
+LOCATION:ST-LOUIS\, 5633 Rue Saint-Dominique\, Montréal\, QC H2T 1V7
+DESCRIPTION:Pratique
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
