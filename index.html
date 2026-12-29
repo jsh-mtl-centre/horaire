@@ -721,6 +721,14 @@
                     }
                     
                     const calendarsData = await response.json();
+                    if (!this.isArenaMode && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
+                        try {
+                            const { ajouterEquipesAA } = await import('./equipes-aa.js');
+                            await ajouterEquipesAA(calendarsData);
+                        } catch (error) {
+                            console.warn('Liste des équipes AA locales indisponible', error);
+                        }
+                    }
                     
                     // Sélectionner les bons fichiers selon le mode.
                     // Les groupes d'une section suivent les autres groupes, sous le titre de la section.
@@ -748,6 +756,7 @@
                             url: `${currentPath}/${file.fileName}`,
                             name: calendarName,
                             fileName: file.fileName,
+                            localOnly: file.localOnly,
                             section: file.section,
                             activeByDefault,
                             active: savedState[calendarName] !== undefined ? savedState[calendarName] : activeByDefault,
@@ -947,6 +956,7 @@
                         calendar.events.forEach(event => {
                             this.events.push({
                                 ...event,
+                                localUrl: calendar.localOnly ? calendar.url : null,
                                 color: calendar.color,
                                 calendar: calendar.name
                             });
@@ -1496,7 +1506,9 @@
                     ${row('🕒', this.escapeHtml(timeRange))}
                     ${event.location ? row('📍', `<a href="${mapsUrl}" target="_blank" rel="noopener">${this.escapeHtml(event.location)}</a>`) : ''}
                     ${row('<span class="event-details-dot"></span>', this.escapeHtml(event.calendar))}
-                    ${row('📲', `<a href="${subscribeUrl}">S'abonner à ce calendrier</a>`)}
+                    ${event.localUrl
+                        ? row('📥', `<a href="${this.escapeHtml(event.localUrl)}" download>Enregistrer ce calendrier (.ics)</a>`)
+                        : row('📲', `<a href="${subscribeUrl}">S'abonner à ce calendrier</a>`)}
                 `;
 
                 const popup = document.getElementById('eventDetails');

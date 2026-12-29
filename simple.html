@@ -388,6 +388,14 @@
                 }
                 
                 const calendarsData = await response.json();
+                if (currentMode === 'groupes' && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
+                    try {
+                        const { ajouterEquipesAA } = await import('./equipes-aa.js');
+                        await ajouterEquipesAA(calendarsData);
+                    } catch (error) {
+                        console.warn('Liste des équipes AA locales indisponible', error);
+                    }
+                }
                 if (isStale()) return;
                 
                 // Traiter selon le mode sélectionné, dans des listes propres à ce chargement
