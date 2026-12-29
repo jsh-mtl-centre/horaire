@@ -3939,30 +3939,30 @@ DESCRIPTION:Pratique
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:powerskating-1-francis-bouillon-20270110T150000@calendar.local
+UID:groupes-power_skating__facultatif_-francis-bouillon-20270110T150000@calendar.local
 DTSTART;TZID=America/Montreal:20270110T150000
 DTEND;TZID=America/Montreal:20270110T160000
-SUMMARY:⛸️ Power skating JSH 1
+SUMMARY:⛸️ Power skating (facultatif)
 LOCATION:FRANCIS-BOUILLON\, 3175 Rue de Rouen\, Montréal\, QC H1W 1K8
-DESCRIPTION:Réservé - Power Skating
+DESCRIPTION:Groupes : M9-A Phénix JSH\, M9-B Vikings JSH\, M9-B Gaulois JSH
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:powerskating-2-francis-bouillon-20270110T160000@calendar.local
+UID:groupes-power_skating__facultatif_-francis-bouillon-20270110T160000@calendar.local
 DTSTART;TZID=America/Montreal:20270110T160000
 DTEND;TZID=America/Montreal:20270110T170000
-SUMMARY:⛸️ Power skating JSH 2
+SUMMARY:⛸️ Power skating (facultatif)
 LOCATION:FRANCIS-BOUILLON\, 3175 Rue de Rouen\, Montréal\, QC H1W 1K8
-DESCRIPTION:Réservé - Power Skating
+DESCRIPTION:Groupes : M9-B Gladiateurs JSH\, M9-C Éclairs JSH\, M9-C Tempête JSH\, M9-C Tonnerre JSH
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:powerskating-3-francis-bouillon-20270110T170000@calendar.local
+UID:groupes-power_skating__facultatif_-francis-bouillon-20270110T170000@calendar.local
 DTSTART;TZID=America/Montreal:20270110T170000
 DTEND;TZID=America/Montreal:20270110T180000
-SUMMARY:⛸️ Power skating JSH 3
+SUMMARY:⛸️ Power skating (facultatif)
 LOCATION:FRANCIS-BOUILLON\, 3175 Rue de Rouen\, Montréal\, QC H1W 1K8
-DESCRIPTION:Réservé - Power Skating
+DESCRIPTION:Groupes : M9-D Coyotes JSH\, M9-D Grizzlies JSH\, M9-D Loups JSH\, M9F-C Foudre
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
